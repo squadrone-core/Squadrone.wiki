@@ -89,6 +89,75 @@
     });
   ```
 
+**Add a Drone to a Location**
+----
+  Assigns a drone that is already registered in the system to the location and returns the updated location information in json.
+
+
+* **URL**
+
+  /api/locations/:id/addDrone
+
+* **Method:**
+
+  `POST` 
+  
+*  **URL Params**
+   
+    `id=[string]`
+
+* **Data Params**
+
+   **Required:**
+ 
+   `droneId=[string]` 
+   
+   > id of the drone that needs to be assigned to this location
+
+* **Success Response:**
+ 
+  * **Code:** 200 <br />
+    **Content:** 
+    ```
+     {
+       "drones": [ObjectId("606f26b4b321cf012d502")],
+       "rate": 0,
+       "_id": "",
+       "title": "",
+       "description": "",
+       "imageUrl": "",
+       "type": "nature",
+       "maxRadius": 5,
+       "geometry": {
+        "type": "Point",
+        "_id": "",
+        "coordinates": [
+            -122.145057,
+            47.668516
+         ]
+       },
+     }
+     ```
+ 
+* **Error Response:**
+
+  * **Code:** 404 NOT FOUND <br />
+    **Content:** `{ error : "no locations with the given id found" }`
+
+* **Sample Call:**
+
+  ```javascript
+    $.ajax({
+      url: "/api/locations/:id/addDrone",
+      data: { "droneId": "606f26b4b321cf012d502" },
+      dataType: "json",
+      type : "POST",
+      success : function(r) {
+        console.log(r);
+      }
+    });
+  ```
+
 **Get Locations with available drones**
 ----
   Fetches the locations (points of interest) that are assigned drones and can be connected to then returns them in the form of an array in json.
@@ -156,6 +225,81 @@
   ```javascript
     $.ajax({
       url: "/api/locations/withDrones",
+      dataType: "json",
+      type : "GET",
+      success : function(r) {
+        console.log(r);
+      }
+    });
+  ```
+
+**Get all the Locations within 5 Km of a desired point**
+----
+  Fetches all the locations (points of interest) within 5 Km of a point passed in the form of latitude longitude then returns them in the form of an array in json.
+
+
+* **URL**
+
+  /api/locations
+
+* **Method:**
+
+  `GET` 
+  
+*  **URL Query Params**
+   
+   **Required:**
+  
+   `lat=[string]`
+   
+   `lng=[string]`
+
+* **Data Params**
+
+   None
+
+* **Success Response:**
+ 
+  * **Code:** 200 <br />
+    **Content:** 
+    ```
+     [
+       {"drones":[],
+        "rate":0,
+        "_id":"",
+        "title":"Sample 1",
+        "description":"",
+        "imageUrl"",
+        "type":"nature",
+        "maxRadius":5,
+        "geometry":{"type":"Point","_id":"","coordinates":[-122.145057,47.668516]}, "dronesCount":1
+       },
+       {"drones":[
+          {"status":"on_flight_available","_id":"","SID":"1223234II324","model":"Phantom 4","VehicleID":"2132sds123123","location": 
+             {"type":"Point","_id":"","coordinates":[-122.145057,47.668516]},"pilot": 
+                 {"email":"sample@gmail.com","password":"","country":"AG","age":26,"role":"user"}}
+         ],
+        "rate":0,
+        "_id":"",
+        "title":"Sample 2",
+        "description":"",
+        "imageUrl"",
+        "type":"nature",
+        "maxRadius":5,
+        "geometry":{"type":"Point","_id":"","coordinates":[-122.145057,47.668516]}, "dronesCount":1
+       }
+     ]
+     ```
+ 
+* **Error Response:**
+
+   None
+
+* **Sample Call:**
+
+  ```javascript
+    $.ajax({
+      url: "/api/locations?lat=43.2323&lng=23.12312",
       dataType: "json",
       type : "GET",
       success : function(r) {
