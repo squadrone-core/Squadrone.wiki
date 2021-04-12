@@ -1,1 +1,1 @@
-Welcome to the Squadrone wiki!
+Welcome to the Squadrone's RESTful API wiki!
